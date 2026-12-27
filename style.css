@@ -1,0 +1,164 @@
+
+/* Basic page styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #e1bee7);
+    min-height: 100vh;
+}
+
+/* Main gallery section */
+
+.gallery-container {
+    min-height: 100vh;
+    text-align: center;
+    padding: 50px 20px;
+    overflow: hidden;
+}
+
+h1 {
+    color: #713b66;
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #79536f;
+    font-size: 18px;
+}
+
+/* Image gallery area */
+
+.image-gallery {
+    position: relative;
+    height: 480px;
+    max-width: 1000px;
+    margin: 30px auto;
+}
+
+/* Common image styling */
+
+.floating-image {
+    position: absolute;
+    width: 180px;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+
+    animation: float 4s ease-in-out infinite;
+}
+
+/* Individual image positions */
+
+.image-one {
+    top: 30px;
+    left: 5%;
+    animation-delay: 0s;
+}
+
+.image-two {
+    top: 150px;
+    left: 25%;
+    animation-delay: 1s;
+}
+
+.image-three {
+    top: 20px;
+    left: 45%;
+    animation-delay: 2s;
+}
+
+.image-four {
+    top: 160px;
+    left: 65%;
+    animation-delay: 0.5s;
+}
+
+.image-five {
+    top: 30px;
+    right: 2%;
+    animation-delay: 1.5s;
+}
+
+/* Floating animation */
+
+@keyframes float {
+
+    0% {
+        transform: translateY(0) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(3deg);
+    }
+
+    100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+}
+
+/* Footer */
+
+footer {
+    color: #79536f;
+    font-size: 15px;
+    margin-top: 20px;
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 600px) {
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .image-gallery {
+        height: 650px;
+    }
+
+    .floating-image {
+        width: 125px;
+        height: 160px;
+    }
+
+    .image-one {
+        top: 20px;
+        left: 5%;
+    }
+
+    .image-two {
+        top: 110px;
+        left: 55%;
+    }
+
+    .image-three {
+        top: 230px;
+        left: 10%;
+    }
+
+    .image-four {
+        top: 350px;
+        left: 55%;
+    }
+
+    .image-five {
+        top: 470px;
+        left: 30%;
+    }
+}
+
+/* Accessibility: respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .floating-image {
+        animation: none;
+    }
+}
